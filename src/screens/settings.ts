@@ -30,6 +30,9 @@ export function settingsScreen(): Screen {
     ),
     driveSection(),
     signatureSection(),
+    section('Privacy', 'info',
+      toggleRow('Count this device', 'Once a day, tells the developer that one more device uses this app. It sends the version, the system and a code that changes every month, no name and no scans.', 'countDevice'),
+    ),
     h('button', { class: 'settings-link', onclick: () => push(whatsNewScreen()) }, icon('auto'), h('span', {}, "What's new"), icon('right')),
     h('button', { class: 'settings-link', onclick: () => push(aboutScreen()) }, icon('info'), h('span', {}, 'About Reefora Scan'), icon('right')),
   );
@@ -67,7 +70,7 @@ export function settingsScreen(): Screen {
     return wrap;
   }
 
-  function toggleRow(label: string, hint: string, key: 'searchable' | 'autoSync') {
+  function toggleRow(label: string, hint: string, key: 'searchable' | 'autoSync' | 'countDevice') {
     const input = h('input', { type: 'checkbox', class: 'switch', checked: settings()[key] });
     input.addEventListener('change', () => {
       updateSettings({ [key]: input.checked });

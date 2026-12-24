@@ -69,6 +69,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name }}" ${{ matrix.files }} --clobber
 
+  # The pages inside the phone app. The signed APK is made on the developer's PC
+  # from this artifact: put it in dist/web, then pnpm run sync:android.
+  phone-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DocScan-phone-pages
+          path: dist/web
+          if-no-files-found: error
+
   checksums:
     if: github.event_name == 'release'
     needs: build

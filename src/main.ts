@@ -1,4 +1,5 @@
 import './style.css';
+import { startCounting } from './count';
 import { setSystemBars } from './platform';
 import { applyAppearance, isDark, onSettings } from './settings';
 import { homeScreen } from './screens/home';
@@ -40,3 +41,4 @@ document.addEventListener('keydown', (e) => {
 // Scans live only in IndexedDB; ask the browser not to evict them under storage pressure.
 void navigator.storage?.persist?.().catch(() => false);
 requestSync(800);
+startCounting();

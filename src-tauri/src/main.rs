@@ -84,6 +84,26 @@ async fn choose_folder(app: tauri::AppHandle, state: State<'_, AppState>) -> Res
     Ok(path.display().to_string())
 }
 
+/// The number the system itself gives this computer, for src/count.ts, which sends only a hash of it.
+#[tauri::command]
+fn machine_number() -> String {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        std::process::Command::new("reg")
+            .args(["query", r"HKLM\SOFTWARE\Microsoft\Cryptography", "/v", "MachineGuid"])
+            .creation_flags(0x0800_0000) // no console window
+            .output()
+            .ok()
+            .and_then(|out| String::from_utf8_lossy(&out.stdout).split_whitespace().last().filter(|s| s.len() == 36).map(String::from))
+            .unwrap_or_default()
+    }
+    #[cfg(not(windows))]
+    {
+        std::fs::read_to_string("/etc/machine-id").map(|s| s.trim().to_string()).unwrap_or_default()
+    }
+}
+
 /// PDFs directly inside the folder (not in subfolders).
 #[tauri::command]
 fn list_pdfs(state: State<'_, AppState>) -> Result<Vec<FileEntry>, String> {
@@ -268,7 +288,8 @@ fn main() {
             reveal_folder,
             open_url,
             oauth_listen,
-            oauth_wait
+            oauth_wait,
+            machine_number
         ])
         .setup(|app| {
             let config = app.path().app_config_dir()?;

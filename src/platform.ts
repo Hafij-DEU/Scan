@@ -15,6 +15,7 @@ interface AndroidHost {
   openUrl(url: string): string;
   setSystemBars(top: string, bottom: string, lightBottom: boolean): string;
   oauthListen(): string;
+  machineNumber(): string;
 }
 
 /** The part of Tauri's global API (app.withGlobalTauri) the desktop app uses. */
@@ -59,6 +60,13 @@ export class FileExistsError extends Error {
 function ok(reply: string): string {
   if (reply.startsWith('error:')) throw new Error(reply.slice(6));
   return reply.slice(3);
+}
+
+/** The number the system itself gives this device, for count.ts; empty when there is none. */
+export async function machineNumber(): Promise<string> {
+  if (host) return ok(host.machineNumber());
+  if (tauri) return tauri.invoke<string>('machine_number');
+  return '';
 }
 
 /** Where saved PDFs go, for display. */

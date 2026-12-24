@@ -23,6 +23,8 @@ export interface Settings {
   /** OAuth client overrides; empty means the ones built into the release. */
   clientId: string;
   clientSecret: string;
+  /** Tell the developer once a day that this device uses the app (count.ts). */
+  countDevice: boolean;
 }
 
 const DEFAULTS: Settings = {
@@ -37,6 +39,7 @@ const DEFAULTS: Settings = {
   autoSync: true,
   clientId: '',
   clientSecret: '',
+  countDevice: true,
 };
 
 const KEY = 'docscan.settings';

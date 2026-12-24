@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.5.0",
+    "date": "2026-12-24",
+    "changes": [
+      ["New", "The app counts how many devices use it: once a day it sends its version, the system and a code that changes every month, no name and no scans. Turn it off with Count this device in Settings."]
+    ]
+  },
+  {
     "version": "0.4.0",
     "date": "2026-12-24",
     "changes": [

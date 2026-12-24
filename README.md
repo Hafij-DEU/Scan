@@ -41,7 +41,7 @@ Formerly DocScan. Updates install over the old app and keep your scans and setti
 - 🪪 **ID-card mode**: scan the front and back, and get both sides on one page.
 - ☁️ **Google Drive sync (optional)**: keeps the save folder in step with a *DocScan* folder in your Drive, so every device you sign in on has the same PDFs as an offline copy.
 - 🎨 **Themes**: light, dark or system, with five colour accents.
-- 🔒 **Private**: scans stay on your device. The app goes online only for Drive sync, and only after you sign in.
+- 🔒 **Private**: scans stay on your device. The app goes online only for Drive sync, after you sign in, and once a day to count this device: the version, the system and a code that changes every month. **Settings › Count this device** turns that off.
 
 <p align="center">
   <img src="docs/screenshots/desktop.jpg" width="760" alt="Reefora Scan on the desktop showing a five-page document">
@@ -67,7 +67,7 @@ The desktop apps use the web engine your system already has (WebKitGTK on Linux,
 This command works from any folder. It downloads the package, then installs it; run it again with a newer version to update.
 
 ```bash
-wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.4.0/DocScan-0.4.0-amd64.deb && sudo apt install /tmp/DocScan.deb
+wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.5.0/DocScan-0.5.0-amd64.deb && sudo apt install /tmp/DocScan.deb
 ```
 
 <details>
@@ -76,7 +76,7 @@ wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.
 Give `apt` the file's full path. A bare file name is looked up as a package name and fails.
 
 ```bash
-sudo apt install ~/Downloads/DocScan-0.4.0-amd64.deb
+sudo apt install ~/Downloads/DocScan-0.5.0-amd64.deb
 ```
 
 Some download managers save to `~/Downloads/Compressed/` instead.

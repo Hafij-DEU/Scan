@@ -282,6 +282,14 @@ final class Host {
         }
     }
 
+    /** The device's own number for src/count.ts, which sends only a hash of it. */
+    @android.annotation.SuppressLint("HardwareIds")
+    @JavascriptInterface
+    public String machineNumber() {
+        String id = android.provider.Settings.Secure.getString(resolver(), android.provider.Settings.Secure.ANDROID_ID);
+        return "ok:" + (id == null ? "" : id);
+    }
+
     @JavascriptInterface
     public String openUrl(String url) {
         if (url == null || !url.startsWith("https://")) return "error:only https links can be opened";
