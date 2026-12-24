@@ -9,6 +9,7 @@ import { confirmDialog, errorMessage, h, icon, iconButton, toast } from '../ui/d
 import { pop, push, type Screen } from '../ui/router';
 import { aboutScreen } from './about';
 import { drawSignature } from './sign';
+import { whatsNewScreen } from './whatsnew';
 
 const CONSOLE = 'https://console.cloud.google.com/apis/credentials';
 
@@ -29,7 +30,8 @@ export function settingsScreen(): Screen {
     ),
     driveSection(),
     signatureSection(),
-    h('button', { class: 'settings-link', onclick: () => push(aboutScreen()) }, icon('info'), h('span', {}, 'About DocScan'), icon('right')),
+    h('button', { class: 'settings-link', onclick: () => push(whatsNewScreen()) }, icon('auto'), h('span', {}, "What's new"), icon('right')),
+    h('button', { class: 'settings-link', onclick: () => push(aboutScreen()) }, icon('info'), h('span', {}, 'About Reefora Scan'), icon('right')),
   );
 
   /** One settings field as a row of buttons. */

@@ -1,11 +1,12 @@
 <div align="center">
 
-<img src="build/icon.png" width="96" alt="DocScan icon">
+<img src="build/icon.png" width="96" alt="Reefora Scan icon">
 
-# DocScan
+# Reefora Scan
 
 **Scan paper documents with your camera. Straighten, clean up, and save them as PDF.**
-Private by design: everything runs on your device. No ads, no tracking, and no account unless you turn on Google Drive sync.
+Private by design: everything runs on your device. No ads, no tracking, and no account unless you turn on Google Drive sync.<br>
+Formerly DocScan. Updates install over the old app and keep your scans and settings.
 
 [![Latest release](https://img.shields.io/github/v/release/Hafij-DEU/Scan?label=release&color=0f766e)](https://github.com/Hafij-DEU/Scan/releases/latest)
 [![Desktop build](https://github.com/Hafij-DEU/Scan/actions/workflows/desktop.yml/badge.svg)](https://github.com/Hafij-DEU/Scan/actions/workflows/desktop.yml)
@@ -43,7 +44,7 @@ Private by design: everything runs on your device. No ads, no tracking, and no a
 - 🔒 **Private**: scans stay on your device. The app goes online only for Drive sync, and only after you sign in.
 
 <p align="center">
-  <img src="docs/screenshots/desktop.jpg" width="760" alt="DocScan on the desktop showing a five-page document">
+  <img src="docs/screenshots/desktop.jpg" width="760" alt="Reefora Scan on the desktop showing a five-page document">
 </p>
 
 ## Install
@@ -66,7 +67,7 @@ The desktop apps use the web engine your system already has (WebKitGTK on Linux,
 This command works from any folder. It downloads the package, then installs it; run it again with a newer version to update.
 
 ```bash
-wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.3.0/DocScan-0.3.0-amd64.deb && sudo apt install /tmp/DocScan.deb
+wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.4.0/DocScan-0.4.0-amd64.deb && sudo apt install /tmp/DocScan.deb
 ```
 
 <details>
@@ -75,7 +76,7 @@ wget -O /tmp/DocScan.deb https://github.com/Hafij-DEU/Scan/releases/download/v0.
 Give `apt` the file's full path. A bare file name is looked up as a package name and fails.
 
 ```bash
-sudo apt install ~/Downloads/DocScan-0.3.0-amd64.deb
+sudo apt install ~/Downloads/DocScan-0.4.0-amd64.deb
 ```
 
 Some download managers save to `~/Downloads/Compressed/` instead.
@@ -105,7 +106,7 @@ The APK signing certificate has SHA-256 `0d5accebaeb219e5012b290a87e8ad0b672f2e2
 
 ## Google Drive sync
 
-Sync is optional and off until you sign in. DocScan asks only for the `drive.file` permission: it can see the files it created, not the rest of your Drive.
+Sync is optional and off until you sign in. Reefora Scan asks only for the `drive.file` permission: it can see the files it created, not the rest of your Drive.
 Two-way sync matches files by name. New and changed PDFs are copied both ways, and a file deleted on one side is removed on the other at the next sync (in Drive it goes to the trash).
 
 The released apps don't ship a Google API client yet, so you add your own once:
@@ -114,7 +115,7 @@ The released apps don't ship a Google API client yet, so you add your own once:
 2. Enable the **Google Drive API**.
 3. Set up the **OAuth consent screen** (External), and add your Google account as a **test user**.
 4. Create an **OAuth client ID** of type **Desktop app**.
-5. In DocScan, open **Settings → Google Drive → Google API client**, paste the client ID and secret, and tap **Save client**.
+5. In Reefora Scan, open **Settings → Google Drive → Google API client**, paste the client ID and secret, and tap **Save client**.
 6. Tap **Sign in with Google** and finish in your browser.
 
 Use the same client on every device. Sign-in uses the loopback flow with PKCE on Linux, Windows and Android.
@@ -203,7 +204,7 @@ The version comes from `package.json` for every platform.
 
 ## Background
 
-DocScan is an independent, clean-room project. Its feature set was scoped from a static analysis of CamScanner ([notes](docs/camscanner-analysis.md)); no CamScanner code or assets are used.
+Reefora Scan is an independent, clean-room project. Its feature set was scoped from a static analysis of CamScanner ([notes](docs/camscanner-analysis.md)); no CamScanner code or assets are used.
 
 ## License
 

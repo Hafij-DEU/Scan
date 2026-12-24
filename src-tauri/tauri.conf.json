@@ -21,7 +21,7 @@
     "targets": ["deb", "nsis"],
     "category": "GraphicsAndDesign",
     "shortDescription": "Scan documents with your camera and export PDF",
-    "longDescription": "Offline document scanner: capture or import photos, auto-crop, perspective correction, filters and PDF export. No account, no ads, no tracking.",
+    "longDescription": "Reefora Scan (formerly DocScan) is an offline document scanner: capture or import photos, auto-crop, perspective correction, filters and PDF export. No account, no ads, no tracking.",
     "publisher": "Hafij-BGE",
     "copyright": "MIT © 2026 Hafij-BGE",
     "license": "MIT",
@@ -29,7 +29,8 @@
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.ico"],
     "linux": {
       "deb": {
-        "depends": []
+        "depends": [],
+        "desktopTemplate": "docscan.desktop.hbs"
       }
     },
     "windows": {

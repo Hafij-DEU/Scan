@@ -239,7 +239,7 @@ fn answer_redirect(mut stream: TcpStream) -> Option<String> {
     let target = head.lines().next()?.split_whitespace().nth(1)?.to_string();
     let query = target.split_once('?').map(|(_, q)| q.to_string());
     let body = if query.is_some() {
-        "<!doctype html><meta charset=utf-8><title>DocScan</title><body style=\"font-family:system-ui;text-align:center;padding:48px\"><h2>Signed in</h2><p>You can close this tab and go back to DocScan.</p>"
+        "<!doctype html><meta charset=utf-8><title>Reefora Scan</title><body style=\"font-family:system-ui;text-align:center;padding:48px\"><h2>Signed in</h2><p>You can close this tab and go back to Reefora Scan.</p>"
     } else {
         ""
     };
@@ -282,7 +282,7 @@ fn main() {
             app.manage(AppState { folder: Mutex::new(folder), settings_file, oauth: Mutex::new(None) });
 
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
-                .title("DocScan")
+                .title("Reefora Scan")
                 .inner_size(1100.0, 820.0)
                 .min_inner_size(360.0, 560.0)
                 // The page only needs the camera.
@@ -311,5 +311,5 @@ fn main() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("error while running DocScan");
+        .expect("error while running Reefora Scan");
 }

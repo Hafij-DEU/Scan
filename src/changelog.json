@@ -1,0 +1,41 @@
+[
+  {
+    "version": "0.4.0",
+    "date": "2026-12-24",
+    "changes": [
+      ["New", "DocScan is now called Reefora Scan."],
+      ["New", "This What's new page opens once after an update. You find it again in Settings."],
+      ["Improved", "The icon you know stays, with a small coral added."],
+      ["Improved", "Nothing to set up again: your scans, PDFs, settings and save folder stay where they are."]
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-10-31",
+    "changes": [
+      ["New", "PDFs are saved to a folder of your choice and listed in the new PDFs tab, where you can open, share, rename and delete them."],
+      ["New", "Recognise the text of a page offline, copy it, or save searchable PDFs."],
+      ["New", "Draw your signature once and place it on any page."],
+      ["New", "ID card mode puts both sides of a card on one page."],
+      ["New", "Optional sync of your PDFs with Google Drive."],
+      ["Improved", "A colourful new look with light and dark mode and five colours."],
+      ["Improved", "Search, sort and rename your scans, and choose page size, image quality and file names for PDFs."]
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-10-31",
+    "changes": [
+      ["Improved", "The desktop app is much smaller, starts faster and uses less memory."],
+      ["Improved", "Filters are two to three times faster, and switching back to a filter is instant."]
+    ]
+  },
+  {
+    "version": "0.1.2",
+    "date": "2026-10-26",
+    "changes": [
+      ["New", "An About page with the developer, the licence and the third-party notices."],
+      ["Improved", "Document thumbnails show the top of the page, so titles stay visible."]
+    ]
+  }
+]

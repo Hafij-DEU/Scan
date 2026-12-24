@@ -137,7 +137,7 @@ export async function signIn(): Promise<string> {
     grant_type: 'authorization_code',
     code_verifier: verifier,
   });
-  if (!token.refresh_token) throw new Error('Google did not return a refresh token; remove DocScan from your Google account permissions and sign in again');
+  if (!token.refresh_token) throw new Error('Google did not return a refresh token; remove Reefora Scan from your Google account permissions and sign in again');
   access = { token: token.access_token, expires: Date.now() + (token.expires_in - 60) * 1000 };
   const about = await api<{ user: { emailAddress: string } }>(`${API}/about?fields=user(emailAddress)`);
   saveAccount({ refresh: token.refresh_token, email: about.user.emailAddress });

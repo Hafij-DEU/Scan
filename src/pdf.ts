@@ -52,7 +52,7 @@ export function buildPdf(images: PdfImage[], title: string, pageSize: PageSize =
   const kids = images.map((_, i) => `${pageId(i)} 0 R`).join(' ');
   push(`<< /Type /Pages /Kids [${kids}] /Count ${images.length} >>\nendobj\n`);
   begin(3);
-  push(`<< /Title (${pdfString(title)}) /Producer (DocScan) /CreationDate (D:${pdfDate(new Date())}) >>\nendobj\n`);
+  push(`<< /Title (${pdfString(title)}) /Producer (Reefora Scan) /CreationDate (D:${pdfDate(new Date())}) >>\nendobj\n`);
   begin(4);
   push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n');
 

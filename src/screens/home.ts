@@ -64,7 +64,7 @@ export function homeScreen(): Screen {
     h('header', { class: 'hero' },
       h('div', { class: 'hero-row' },
         h('div', { class: 'hero-logo' }, icon('scans')),
-        h('h1', {}, 'DocScan'),
+        h('h1', {}, 'Reefora Scan'),
         iconButton('search', 'Search', () => toggleSearch()),
         iconButton('settings', 'Settings', () => push(settingsScreen())),
       ),

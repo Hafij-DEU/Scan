@@ -2,9 +2,11 @@ import './style.css';
 import { setSystemBars } from './platform';
 import { applyAppearance, isDark, onSettings } from './settings';
 import { homeScreen } from './screens/home';
+import { whatsNewScreen } from './screens/whatsnew';
 import { requestSync } from './sync';
 import { closeDialog } from './ui/dom';
-import { initRouter, onScreenChange, pop, topScreen } from './ui/router';
+import { initRouter, onScreenChange, pop, push, topScreen } from './ui/router';
+import { isFirstStartAfterUpdate } from './whatsnew';
 
 /** Status and navigation bar colours follow the screen: accent on light screens, black on the camera and editors. */
 function paintBars(): void {
@@ -25,7 +27,10 @@ onSettings((s) => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintBars);
 onScreenChange(paintBars);
 
+// The home screen opens the scan database, so look for an earlier version's data first.
+const updated = await isFirstStartAfterUpdate();
 initRouter(document.getElementById('app')!, homeScreen());
+if (updated) push(whatsNewScreen());
 
 window.__docscanBack = () => closeDialog() || pop();
 document.addEventListener('keydown', (e) => {

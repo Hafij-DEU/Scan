@@ -1,7 +1,7 @@
 # Third-party notices
 
-DocScan is MIT licensed (see LICENSE). It is built with the following third-party software.
-DocScan has no PDF library: the PDF writer and all image processing (edge detection, perspective
+Reefora Scan (formerly DocScan) is MIT licensed (see LICENSE). It is built with the following third-party software.
+Reefora Scan has no PDF library: the PDF writer and all image processing (edge detection, perspective
 correction, filters) are written from scratch in `src/`. Text recognition uses tesseract.js, which is
 shipped with the app and loaded only when you use OCR.
 

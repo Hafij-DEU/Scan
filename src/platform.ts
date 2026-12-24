@@ -208,7 +208,7 @@ export async function oauthListen(): Promise<{ port: number; wait: Promise<strin
     const port = await tauri.invoke<number>('oauth_listen');
     return { port, wait: tauri.invoke<string>('oauth_wait') };
   }
-  throw new Error('Google sign-in needs the DocScan app');
+  throw new Error('Google sign-in needs the Reefora Scan app');
 }
 
 export const canSignIn = !!host || !!tauri;

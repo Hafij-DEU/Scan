@@ -345,8 +345,8 @@ final class Host {
         String target = parts.length > 1 ? parts[1] : "";
         int q = target.indexOf('?');
         String query = q >= 0 ? target.substring(q + 1) : null;
-        String body = query == null ? "" : "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>DocScan</title>"
-            + "<body style=\"font-family:sans-serif;text-align:center;padding:48px\"><h2>Signed in</h2><p>You can go back to DocScan now.</p>";
+        String body = query == null ? "" : "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>Reefora Scan</title>"
+            + "<body style=\"font-family:sans-serif;text-align:center;padding:48px\"><h2>Signed in</h2><p>You can go back to Reefora Scan now.</p>";
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         String head = "HTTP/1.1 " + (query == null ? "404 Not Found" : "200 OK") + "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: "
             + bytes.length + "\r\nConnection: close\r\n\r\n";

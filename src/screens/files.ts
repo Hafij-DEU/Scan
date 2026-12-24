@@ -25,7 +25,7 @@ const SORTS: { id: FileSort; label: string }[] = [
 /** The PDFs tab: every PDF in the save folder, with folder and sync controls. */
 export function filesPanel(): Panel {
   const folderName = h('span', { class: 'folder-name' });
-  const hint = h('p', { class: 'folder-hint', hidden: true }, 'Only PDFs saved by DocScan are listed. Pick the folder with Change to see every PDF in it.');
+  const hint = h('p', { class: 'folder-hint', hidden: true }, 'Only PDFs saved by Reefora Scan are listed. Pick the folder with Change to see every PDF in it.');
   const syncChip = h('button', { class: 'sync-chip', hidden: true, onclick: () => void runSync() });
   const sorts = h('div', { class: 'chip-row' });
   const list = h('div', { class: 'file-list' });

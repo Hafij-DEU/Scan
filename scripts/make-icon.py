@@ -1,4 +1,7 @@
-"""Writes build/icon.png (512x512): a page with a folded corner and scan line on a teal tile. Stdlib only."""
+"""Writes build/icon.png (512x512): a page with a folded corner and scan line on a teal tile. Stdlib only.
+
+This is the icon used until 0.3.0, without the coral. Running it with build/icon.png overwrites the Reefora Scan icon.
+"""
 import math
 import struct
 import sys
