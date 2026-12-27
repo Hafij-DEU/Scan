@@ -15,16 +15,16 @@ const release = (tag = 'v1.10.0', more = {}) => {
   return {
     tag_name: tag,
     body: '## Changes\n- **New:** a `thing`\ntext\n* <b>two</b>',
-    assets: names.map((n) => ({ browser_download_url: `${OWN}download/${tag}/${n}` })),
+    assets: names.map((n) => ({ browser_download_url: `${OWN}download/${tag}/${n}`, digest: `sha256:${'A'.repeat(64)}` })),
     ...more,
   };
 };
-const answer = (data, status = 200) => ({ ok: status === 200, status, json: async () => data });
+const answer = (data) => JSON.stringify(data);
 
-function make(fetch, time = { now: 1e12 }) {
+function make(ask, time = { now: 1e12 }) {
   const map = new Map();
   const storage = { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
-  return createUpdater({ current: '1.9.0', system: 'linux', storage, fetch, now: () => time.now });
+  return createUpdater({ current: '1.9.0', system: 'linux', storage, ask, now: () => time.now });
 }
 
 test('versions are compared as numbers', () => {
@@ -45,14 +45,23 @@ test('each system gets its own package', () => {
   assert.equal(url('browser'), `${OWN}tag/v1.10.0`);
 });
 
+test('a package without a checksum is not taken', () => {
+  assert.equal(pick(release(), 'linux').sha256, 'a'.repeat(64));
+  for (const digest of [undefined, null, '', 'sha256:12', `sha512:${'a'.repeat(64)}`]) {
+    const url = `${OWN}download/v1.10.0/DocScan-1.10.0-amd64.deb`;
+    const u = pick(release('v1.10.0', { assets: [{ browser_download_url: url, digest }] }), 'linux');
+    assert.deepEqual([u.url, u.sha256], [`${OWN}tag/v1.10.0`, '']);
+  }
+});
+
 test('a package from anywhere else is not taken: the release page opens instead', () => {
   for (const url of [
     'https://example.com/DocScan-1.10.0-amd64.deb',
     'https://github.com/Other/Scan/releases/download/v1.10.0/DocScan-1.10.0-amd64.deb',
     `${OWN}download/v1.10.0/../DocScan-1.10.0-amd64.deb`,
   ]) {
-    const u = pick(release('v1.10.0', { assets: [{ browser_download_url: url }] }), 'linux');
-    assert.deepEqual([u.url, u.isPackage], [`${OWN}tag/v1.10.0`, false]);
+    const u = pick(release('v1.10.0', { assets: [{ browser_download_url: url, digest: `sha256:${'a'.repeat(64)}` }] }), 'linux');
+    assert.deepEqual([u.url, u.sha256], [`${OWN}tag/v1.10.0`, '']);
   }
 });
 
@@ -64,14 +73,14 @@ test('drafts, prereleases and strange tags are refused; notes are the bullet lin
 });
 
 test('GitHub answers when the server does not, or sends nonsense', async () => {
-  for (const first of [() => { throw new TypeError('no CORS'); }, () => answer({}, 502), () => answer({ error: 'x' })]) {
+  for (const first of [() => { throw new Error('offline'); }, () => '<html>', () => answer({ error: 'x' })]) {
     const asked = [];
-    const u = make(async (url) => {
-      asked.push(new URL(url).host);
-      return url.includes('workers.dev') ? first() : answer(release());
+    const u = make(async (source) => {
+      asked.push(source);
+      return source === 0 ? first() : answer(release());
     });
     assert.equal((await u.check(false)).version, '1.10.0');
-    assert.deepEqual(asked, ['app-counter.hafijbd.workers.dev', 'api.github.com']);
+    assert.deepEqual(asked, [0, 1]);
   }
 });
 

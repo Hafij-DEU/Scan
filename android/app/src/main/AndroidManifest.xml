@@ -6,6 +6,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Optional Google Drive sync. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The Update button of the pop-up for new versions. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
@@ -26,6 +28,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".UpdateInstall"
+            android:exported="false" />
 
         <!-- Shares exported files from the app cache. -->
         <provider

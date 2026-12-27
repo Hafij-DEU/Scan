@@ -42,7 +42,7 @@ Formerly DocScan. Updates install over the old app and keep your scans and setti
 - ☁️ **Google Drive sync (optional)**: keeps the save folder in step with a *DocScan* folder in your Drive, so every device you sign in on has the same PDFs as an offline copy.
 - 🎨 **Themes**: light, dark or system, with five colour accents.
 - 🔒 **Private**: scans stay on your device. The app goes online only for Drive sync, after you sign in, and once a day to count this device (the version, the system and a code that changes every month) and to look for a new version. **Settings › Count this device** and **Settings › Check for new versions** turn that off.
-- 🔔 **Update notice**: a pop-up tells you when a new version is out. Nothing is downloaded until you press **Download**.
+- 🔔 **Update notice**: a pop-up tells you when a new version is out. **Update** downloads the package, compares it with the SHA-256 that GitHub gives for it and installs it; nothing is downloaded before that. The portable Windows version opens the download page.
 
 <p align="center">
   <img src="docs/screenshots/desktop.jpg" width="760" alt="Reefora Scan on the desktop showing a five-page document">

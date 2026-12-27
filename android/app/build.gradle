@@ -56,6 +56,11 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    // UpdateInstall holds a Handler, which does nothing in the tests on the computer.
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
     androidResources {
         // Keep Vite chunks whose names start with "_" (the default pattern drops them).
         ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
@@ -70,6 +75,7 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
+    testImplementation 'junit:junit:4.13.2'
 }
 
 // The web bundle must exist before packaging: `pnpm build:web && pnpm sync:android` writes it.

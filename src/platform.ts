@@ -16,11 +16,16 @@ interface AndroidHost {
   setSystemBars(top: string, bottom: string, lightBottom: boolean): string;
   oauthListen(): string;
   machineNumber(): string;
+  latestRelease(id: number, source: number): string;
+  installUpdate(url: string, sha256: string): string;
+  cancelUpdate(): string;
+  updateState(): string;
 }
 
 /** The part of Tauri's global API (app.withGlobalTauri) the desktop app uses. */
 interface TauriCore {
   invoke<T>(cmd: string, args?: Record<string, unknown> | Uint8Array, options?: { headers: Record<string, string> }): Promise<T>;
+  Channel: new <T>() => { onmessage: (message: T) => void };
 }
 
 declare global {
@@ -33,6 +38,10 @@ declare global {
     __docscanFolderPicked?: (label: string | null) => void;
     /** Android: query string of the Google sign-in redirect, or null on timeout. */
     __docscanOAuth?: (query: string | null) => void;
+    /** Android: GitHub's answer for latestRelease(id), or null when there is none. */
+    __docscanRelease?: (id: number, text: string | null) => void;
+    /** Android: how the running update stands. */
+    __docscanUpdate?: (state: UpdateState['state'], percent: number, error: string) => void;
   }
 }
 
@@ -198,6 +207,79 @@ export async function openUrl(url: string): Promise<void> {
   if (host) ok(host.openUrl(url));
   else if (tauri) await tauri.invoke('open_url', { url });
   else window.open(url, '_blank', 'noopener');
+}
+
+const releaseWaiters = new Map<number, (text: string | null) => void>();
+let releaseId = 0;
+
+/** GitHub's description of the newest release, from the developer's server (0) or GitHub (1). Native code asks: that server sends no CORS header. */
+export async function latestRelease(source: number): Promise<string> {
+  if (tauri) return tauri.invoke<string>('latest_release', { source });
+  if (host) {
+    window.__docscanRelease = (id, text) => {
+      releaseWaiters.get(id)?.(text);
+      releaseWaiters.delete(id);
+    };
+    const id = ++releaseId;
+    const text = await new Promise<string | null>((resolve) => {
+      releaseWaiters.set(id, resolve);
+      ok(host.latestRelease(id, source));
+    });
+    if (text === null) throw new Error('No answer');
+    return text;
+  }
+  if (source === 0) throw new Error('Not from a browser');
+  const reply = await fetch('https://api.github.com/repos/Hafij-DEU/Scan/releases/latest');
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  return reply.text();
+}
+
+export interface UpdateState {
+  state: 'idle' | 'permission' | 'downloading' | 'installing' | 'confirm' | 'failed' | 'done';
+  /** -1 while it is unknown. */
+  percent: number;
+  error: string;
+}
+
+/** Whether Update can install here. The portable Windows version and a browser open the download page. */
+export async function canInstallUpdate(): Promise<boolean> {
+  if (host) return true;
+  return tauri ? tauri.invoke<boolean>('update_installable') : false;
+}
+
+/** Downloads, checks and installs the package; `on` hears every step. */
+export function installUpdate(url: string, sha256: string, on: (s: UpdateState) => void): void {
+  const failed = (e: unknown) => on({ state: 'failed', percent: -1, error: e instanceof Error ? e.message : String(e) });
+  if (host) {
+    watchUpdate(on);
+    try {
+      ok(host.installUpdate(url, sha256));
+    } catch (e) {
+      failed(e);
+    }
+  } else if (tauri) {
+    const progress = new tauri.Channel<number>();
+    progress.onmessage = (percent) => on({ state: percent >= 100 ? 'installing' : 'downloading', percent, error: '' });
+    on({ state: 'downloading', percent: 0, error: '' });
+    tauri.invoke('install_update', { url, sha256, progress }).then(() => on({ state: 'done', percent: -1, error: '' }), failed);
+  }
+}
+
+/** Android: `on` hears how an update stands, now and at every change. It may run since before the page was loaded. */
+export function watchUpdate(on: (s: UpdateState) => void): void {
+  if (!host) return;
+  window.__docscanUpdate = (state, percent, error) => on({ state, percent, error });
+  ok(host.updateState());
+}
+
+export const canCancelUpdate = !!host;
+
+export function cancelUpdate(): void {
+  if (host) ok(host.cancelUpdate());
+}
+
+export async function restartApp(): Promise<void> {
+  if (tauri) await tauri.invoke('restart_app');
 }
 
 /** Loopback listener for the Google sign-in redirect: its port and the redirect's query string. */

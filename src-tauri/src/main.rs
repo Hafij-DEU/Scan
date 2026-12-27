@@ -1,6 +1,8 @@
 // No console window on Windows release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod update;
+
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
@@ -9,7 +11,7 @@ use std::time::{Duration, Instant, UNIX_EPOCH};
 
 use percent_encoding::percent_decode_str;
 use serde::Serialize;
-use tauri::ipc::{InvokeBody, Request, Response};
+use tauri::ipc::{Channel, InvokeBody, Request, Response};
 use tauri::webview::{NewWindowResponse, PermissionKind, PermissionResponse};
 use tauri::{Manager, State, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_dialog::DialogExt;
@@ -207,6 +209,38 @@ fn open_url(url: String) -> Result<(), String> {
     open::that_detached(url).map_err(|e| e.to_string())
 }
 
+/// The newest release as GitHub describes it, from the developer's server (0) or GitHub (1).
+#[tauri::command]
+async fn latest_release(source: usize) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || update::latest(source)).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn update_installable() -> bool {
+    update::installable()
+}
+
+/// Downloads, checks and installs a package of this app. On Windows the app then closes for the setup.
+#[tauri::command]
+async fn install_update(app: tauri::AppHandle, url: String, sha256: String, progress: Channel<i32>) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        update::install(&url, &sha256, |percent| {
+            let _ = progress.send(percent);
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    if cfg!(windows) {
+        app.exit(0);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn restart_app(app: tauri::AppHandle) {
+    app.restart();
+}
+
 /// Starts the OAuth loopback listener on a free local port and returns the port.
 #[tauri::command]
 fn oauth_listen(state: State<'_, AppState>) -> Result<u16, String> {
@@ -289,7 +323,11 @@ fn main() {
             open_url,
             oauth_listen,
             oauth_wait,
-            machine_number
+            machine_number,
+            latest_release,
+            update_installable,
+            install_update,
+            restart_app
         ])
         .setup(|app| {
             let config = app.path().app_config_dir()?;

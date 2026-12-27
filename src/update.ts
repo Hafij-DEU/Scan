@@ -1,14 +1,13 @@
 /**
  * Looks for a newer Reefora Scan once a day. The developer's server is asked first: it asks GitHub with its
- * own key, so GitHub's limit of 60 checks an hour does not apply. GitHub itself is the fallback. Nothing is
- * downloaded here: the pop-up (screens/update.ts) opens the package's address in the browser.
+ * own key, so GitHub's limit of 60 checks an hour does not apply. GitHub itself is the fallback. The native side
+ * asks both (platform.ts latestRelease), and downloads, checks and installs the package (installUpdate).
  * Settings › "Check for new versions" turns the daily look off.
  *
  * This file imports nothing, so that tests/update.test.mjs can run it in Node.
  */
 const REPO = 'Hafij-DEU/Scan';
 const PAGE = `https://github.com/${REPO}/releases/`;
-const SOURCES = ['https://app-counter.hafijbd.workers.dev/v1/github', 'https://api.github.com'];
 const CHECKED_KEY = 'docscan.updateChecked';
 const SKIPPED_KEY = 'docscan.updateSkipped';
 const DAY = 24 * 3600_000;
@@ -20,9 +19,10 @@ export interface Update {
   version: string;
   /** Up to eight lines of the release notes, as plain text. */
   notes: string[];
-  /** The package for this system, or the release page when it has none. */
+  /** The package for this system, or the release page when it has none that can be checked. */
   url: string;
-  isPackage: boolean;
+  /** The package's hash from GitHub; empty when url is the release page. */
+  sha256: string;
 }
 
 const PACKAGES: Record<System, (version: string) => string> = {
@@ -49,32 +49,31 @@ export function pick(data: unknown, system: System): Update {
   const version = tag.replace(/^v/, '');
   // Only this app's own release page: any other address in the answer is ignored.
   const wanted = `${PAGE}download/${tag}/${PACKAGES[system](version)}`;
-  const assets = Array.isArray(release.assets) ? release.assets as { browser_download_url?: unknown }[] : [];
-  const isPackage = system !== 'browser' && assets.some((a) => a?.browser_download_url === wanted);
+  const assets = Array.isArray(release.assets) ? release.assets as { browser_download_url?: unknown; digest?: unknown }[] : [];
+  const digest = system === 'browser' ? undefined : assets.find((a) => a?.browser_download_url === wanted)?.digest;
+  const sha256 = /^sha256:([0-9a-f]{64})$/i.exec(String(digest ?? ''))?.[1].toLowerCase() ?? '';
   const notes = String(release.body ?? '').split('\n')
     .map((line) => /^\s*[-*] (.+)/.exec(line)?.[1].replace(/\*\*|`/g, '').trim() ?? '')
     .filter(Boolean)
     .slice(0, 8);
-  return { version, notes, url: isPackage ? wanted : `${PAGE}tag/${tag}`, isPackage };
+  return { version, notes, url: sha256 ? wanted : `${PAGE}tag/${tag}`, sha256 };
 }
 
 export interface UpdateOptions {
   current: string;
   system: System;
   storage: Pick<Storage, 'getItem' | 'setItem'>;
-  fetch: (url: string, init: RequestInit) => Promise<Response>;
+  /** GitHub's description of the newest release as text, from the developer's server (0) or GitHub (1). */
+  ask: (source: number) => Promise<string>;
   now?: () => number;
 }
 
-export function createUpdater({ current, system, storage, fetch, now = Date.now }: UpdateOptions) {
+export function createUpdater({ current, system, storage, ask, now = Date.now }: UpdateOptions) {
   async function latest(): Promise<Update> {
     let error: unknown;
-    for (const source of SOURCES) {
+    for (const source of [0, 1]) {
       try {
-        // No extra headers: a plain request needs no permission round first.
-        const reply = await fetch(`${source}/repos/${REPO}/releases/latest`, { signal: AbortSignal.timeout(15_000) });
-        if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
-        return pick(await reply.json(), system);
+        return pick(JSON.parse(await ask(source)), system);
       } catch (e) {
         error = e;
       }

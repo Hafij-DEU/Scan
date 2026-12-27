@@ -234,6 +234,28 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> callJs("__docscanOAuth", query));
     }
 
+    /** Hands GitHub's answer (or null) to the page. */
+    void deliverRelease(int id, String text) {
+        runOnUiThread(() -> webView.evaluateJavascript("window.__docscanRelease && window.__docscanRelease(" + id + ","
+            + (text == null ? "null" : JSONObject.quote(text)) + ")", null));
+    }
+
+    private static final String[] UPDATE_STATES = { "idle", "permission", "downloading", "confirm", "failed" };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        UpdateInstall.resumed(this, (state, percent, error) -> webView.evaluateJavascript(
+            "window.__docscanUpdate && window.__docscanUpdate('" + UPDATE_STATES[state] + "'," + percent + ","
+                + JSONObject.quote(error == null ? "" : error) + ")", null));
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        UpdateInstall.paused(this);
+    }
+
     void toastError(String message) {
         runOnUiThread(() -> Toast.makeText(this, message, Toast.LENGTH_LONG).show());
     }

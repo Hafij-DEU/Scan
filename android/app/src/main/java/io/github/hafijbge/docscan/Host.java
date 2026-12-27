@@ -22,9 +22,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -300,6 +302,72 @@ final class Host {
                 activity.toastError("No browser found");
             }
         });
+        return "ok:";
+    }
+
+    private static final String[] UPDATE_SOURCES = {
+        "https://app-counter.hafijbd.workers.dev/v1/github", "https://api.github.com",
+    };
+
+    /**
+     * The newest release as GitHub describes it, from the developer's server (0) or GitHub (1). The page cannot
+     * ask that server itself: it sends no CORS header. The answer goes to window.__docscanRelease(id, text or null).
+     */
+    @JavascriptInterface
+    public String latestRelease(int id, int source) {
+        if (source < 0 || source >= UPDATE_SOURCES.length) return "error:no such source";
+        new Thread(() -> {
+            String text = null;
+            try {
+                HttpURLConnection h = (HttpURLConnection) new URL(UPDATE_SOURCES[source] + "/repos/Hafij-DEU/Scan/releases/latest").openConnection();
+                try {
+                    h.setConnectTimeout(15_000);
+                    h.setReadTimeout(15_000);
+                    h.setRequestProperty("Accept", "application/vnd.github+json");
+                    h.setRequestProperty("User-Agent", "reefora-update");
+                    if (h.getResponseCode() == 200) {
+                        try (InputStream in = h.getInputStream()) {
+                            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                            byte[] chunk = new byte[8192];
+                            int n;
+                            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+                            text = buf.toString("UTF-8");
+                        }
+                    }
+                } finally {
+                    h.disconnect();
+                }
+            } catch (IOException ignored) {
+                // offline: the page asks the other source, or tries again at the next start
+            }
+            activity.deliverRelease(id, text);
+        }, "update-check").start();
+        return "ok:";
+    }
+
+    /** Only an APK from this app's own releases is installed, whatever the page asks for. */
+    static boolean ownApk(String url) {
+        return url != null && url.matches("https://github\\.com/Hafij-DEU/Scan/releases/download/v?[0-9.]+/DocScan-[0-9.]+\\.apk");
+    }
+
+    /** Starts the update; window.__docscanUpdate(state, percent, error) hears how it goes. */
+    @JavascriptInterface
+    public String installUpdate(String url, String sha256) {
+        if (!ownApk(url) || sha256 == null || !sha256.matches("[0-9a-f]{64}")) return "error:This is not a package of Reefora Scan";
+        activity.runOnUiThread(() -> UpdateInstall.start(activity, url, sha256));
+        return "ok:";
+    }
+
+    @JavascriptInterface
+    public String cancelUpdate() {
+        activity.runOnUiThread(() -> UpdateInstall.cancel(activity));
+        return "ok:";
+    }
+
+    /** Asks for the current state of the update once more. */
+    @JavascriptInterface
+    public String updateState() {
+        activity.runOnUiThread(UpdateInstall::report);
         return "ok:";
     }
 

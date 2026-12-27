@@ -223,7 +223,7 @@ export function settingsScreen(): Screen {
       },
     }, 'Check now');
     return section('Updates', 'download',
-      toggleRow('Check for new versions', 'Once a day; a new version installs only when you press Download and open it.', 'checkUpdates'),
+      toggleRow('Check for new versions', 'Once a day; a new version installs only when you press Update.', 'checkUpdates'),
       row(`Version ${__APP_VERSION__}`, button),
     );
   }
