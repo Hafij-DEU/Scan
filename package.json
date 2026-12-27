@@ -1,6 +1,6 @@
 {
   "name": "docscan",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Document scanner: capture, auto-crop, enhance, OCR and export to PDF",
   "private": true,
   "packageManager": "pnpm@10.33.4",
@@ -14,6 +14,7 @@
   "scripts": {
     "dev": "node scripts/copy-ocr.mjs && vite",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/update.test.mjs",
     "build:web": "tsc --noEmit && node scripts/copy-ocr.mjs && vite build",
     "start": "tauri dev",
     "build:deb": "tauri build --bundles deb && node scripts/collect-release.mjs",

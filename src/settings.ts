@@ -25,6 +25,8 @@ export interface Settings {
   clientSecret: string;
   /** Tell the developer once a day that this device uses the app (count.ts). */
   countDevice: boolean;
+  /** Look for a new version once a day (update.ts). */
+  checkUpdates: boolean;
 }
 
 const DEFAULTS: Settings = {
@@ -40,6 +42,7 @@ const DEFAULTS: Settings = {
   clientId: '',
   clientSecret: '',
   countDevice: true,
+  checkUpdates: true,
 };
 
 const KEY = 'docscan.settings';

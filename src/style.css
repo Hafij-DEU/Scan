@@ -239,6 +239,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 .dialog { width: min(100%, 400px); padding: 20px; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgb(0 0 0 / 0.3); }
 .dialog h2 { margin: 0 0 14px; font-size: 18px; }
 .dialog p { margin: 0 0 8px; line-height: 1.45; }
+.update-notes { max-height: 40vh; overflow-y: auto; margin: 0; padding-left: 20px; line-height: 1.45; overflow-wrap: anywhere; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 .text-btn { padding: 10px 16px; border-radius: 10px; font-weight: 600; color: var(--muted); }
 .text-btn:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }

@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.6.0",
+    "date": "2026-12-27",
+    "changes": [
+      ["New", "A pop-up tells you when a new version is out and what is new in it. Download opens it in your browser; Later and Skip this version close it."],
+      ["New", "Settings has a Check now button, and a switch that turns the daily check for new versions off."]
+    ]
+  },
+  {
     "version": "0.5.0",
     "date": "2026-12-24",
     "changes": [

@@ -9,6 +9,7 @@ import { confirmDialog, errorMessage, h, icon, iconButton, toast } from '../ui/d
 import { pop, push, type Screen } from '../ui/router';
 import { aboutScreen } from './about';
 import { drawSignature } from './sign';
+import { checkNow } from './update';
 import { whatsNewScreen } from './whatsnew';
 
 const CONSOLE = 'https://console.cloud.google.com/apis/credentials';
@@ -30,6 +31,7 @@ export function settingsScreen(): Screen {
     ),
     driveSection(),
     signatureSection(),
+    updateSection(),
     section('Privacy', 'info',
       toggleRow('Count this device', 'Once a day, tells the developer that one more device uses this app. It sends the version, the system and a code that changes every month, no name and no scans.', 'countDevice'),
     ),
@@ -70,7 +72,7 @@ export function settingsScreen(): Screen {
     return wrap;
   }
 
-  function toggleRow(label: string, hint: string, key: 'searchable' | 'autoSync' | 'countDevice') {
+  function toggleRow(label: string, hint: string, key: 'searchable' | 'autoSync' | 'countDevice' | 'checkUpdates') {
     const input = h('input', { type: 'checkbox', class: 'switch', checked: settings()[key] });
     input.addEventListener('change', () => {
       updateSettings({ [key]: input.checked });
@@ -206,6 +208,23 @@ export function settingsScreen(): Screen {
       state,
       toggleRow('Auto sync', 'Sync after saving and when the app opens.', 'autoSync'),
       setup,
+    );
+  }
+
+  function updateSection() {
+    const button = h('button', {
+      class: 'pill on',
+      onclick: async () => {
+        button.disabled = true;
+        button.textContent = 'Checking…';
+        await checkNow();
+        button.disabled = false;
+        button.textContent = 'Check now';
+      },
+    }, 'Check now');
+    return section('Updates', 'download',
+      toggleRow('Check for new versions', 'Once a day; a new version installs only when you press Download and open it.', 'checkUpdates'),
+      row(`Version ${__APP_VERSION__}`, button),
     );
   }
 

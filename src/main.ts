@@ -3,6 +3,7 @@ import { startCounting } from './count';
 import { setSystemBars } from './platform';
 import { applyAppearance, isDark, onSettings } from './settings';
 import { homeScreen } from './screens/home';
+import { startUpdateCheck } from './screens/update';
 import { whatsNewScreen } from './screens/whatsnew';
 import { requestSync } from './sync';
 import { closeDialog } from './ui/dom';
@@ -42,3 +43,4 @@ document.addEventListener('keydown', (e) => {
 void navigator.storage?.persist?.().catch(() => false);
 requestSync(800);
 startCounting();
+startUpdateCheck();
