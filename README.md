@@ -18,13 +18,11 @@ Formerly DocScan. Updates install over the old app and keep your scans and setti
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" width="240" alt="Document list">
+  <img src="docs/screenshots/page-detection.webp" width="420" alt="Automatic page detection with draggable corners">
   &nbsp;
-  <img src="docs/screenshots/crop.jpg" width="240" alt="Automatic page detection with draggable corners">
-  &nbsp;
-  <img src="docs/screenshots/enhance.jpg" width="240" alt="Straightened page with filter choices">
+  <img src="docs/screenshots/filters.webp" width="420" alt="Straightened page with filter choices">
 </p>
-<p align="center"><sub>Your documents · automatic page detection · straightened page with filters</sub></p>
+<p align="center"><sub>Automatic page detection · straightened page with filters</sub></p>
 
 ## Features
 
@@ -45,7 +43,7 @@ Formerly DocScan. Updates install over the old app and keep your scans and setti
 - 🔔 **Update notice**: a pop-up tells you when a new version is out. **Update** downloads the package, compares it with the SHA-256 that GitHub gives for it and installs it; nothing is downloaded before that. The portable Windows version opens the download page.
 
 <p align="center">
-  <img src="docs/screenshots/desktop.jpg" width="760" alt="Reefora Scan on the desktop showing a five-page document">
+  <img src="docs/screenshots/scans.webp" width="760" alt="The list of scans in Reefora Scan">
 </p>
 
 ## Install
