@@ -46,6 +46,8 @@ Formerly DocScan. Updates install over the old app and keep your scans and setti
   <img src="docs/screenshots/scans.webp" width="760" alt="The list of scans in Reefora Scan">
 </p>
 
+<p align="center"><img src="docs/screenshots/phone.webp" width="300" alt="Reefora Scan on a phone"></p>
+
 ## Install
 
 Get the files from the [latest release](https://github.com/Hafij-DEU/Scan/releases/latest).
